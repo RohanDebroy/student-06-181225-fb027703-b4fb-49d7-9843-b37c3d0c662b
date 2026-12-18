@@ -1,5 +1,28 @@
 $kind: http-request
-description: ""
+description: |-
+  Permanently deletes a user record by their numeric ID. This is the **final step** in the integration test chain, cleaning up the user created during the Register step using `{{id}}`.
+
+  ## Path Variable
+  | Variable | Type | Description |
+  |---|---|---|
+  | `:id` | integer | The unique ID of the user to delete (`{{id}}`) |
+
+  ## Success Response — `200 OK`
+  ```json
+  {
+    "message": "User deleted successfully"
+  }
+  ```
+  The deletion is permanent and cannot be undone.
+
+  ## Test Assertions
+  - Status code is `200 OK`
+
+  ## Error Responses
+  | Status | Cause |
+  |---|---|
+  | `401` | Missing or invalid `X-API-Key` header |
+  | `500` | Internal server error |
 url: "{{baseUrl}}/v1/users/:id"
 method: DELETE
 headers:

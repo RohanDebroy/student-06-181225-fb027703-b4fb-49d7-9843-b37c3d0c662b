@@ -1,5 +1,30 @@
 $kind: http-request
-description: ""
+description: |-
+  Fetches a single user record by their numeric ID. This is the **third step** in the integration test chain, using the `{{id}}` variable captured from the Register response.
+
+  ## Path Variable
+  | Variable | Type | Description |
+  |---|---|---|
+  | `:id` | integer | The unique ID of the user to retrieve (`{{id}}`) |
+
+  ## Success Response — `200 OK`
+  ```json
+  {
+    "id": 42,
+    "username": "john_doe"
+  }
+  ```
+  Only `id` and `username` are returned — the password hash is never exposed.
+
+  ## Test Assertions
+  - Status code is `200 OK`
+
+  ## Error Responses
+  | Status | Cause |
+  |---|---|
+  | `401` | Missing or invalid `X-API-Key` header |
+  | `404` | No user found with the given ID |
+  | `500` | Internal server error |
 url: "{{baseUrl}}/v1/users/:id"
 method: GET
 headers:
