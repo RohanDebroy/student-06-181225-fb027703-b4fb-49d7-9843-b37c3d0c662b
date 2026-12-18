@@ -1,5 +1,39 @@
 $kind: collection
-description: This is a description
+description: |-
+  # UserAPI — Integration Test Suite
+
+  End-to-end integration tests for the **UserAPI** service (`/v1/users`). This collection covers the full user lifecycle — registration, authentication, profile retrieval, and deletion — and is designed to be run as an automated suite in CI or via a Postman Monitor.
+
+  ## Authentication
+
+  Every request (except internal test-helper endpoints) requires a valid API key passed in the `X-API-Key` header. Set the `{{apiKey}}` variable in your active environment before running the collection.
+
+  | Variable | Description |
+  |---|---|
+  | `{{baseUrl}}` | Base URL of the UserAPI server (e.g. `http://localhost:3000`) |
+  | `{{apiKey}}` | API key for the `X-API-Key` header |
+  | `{{username}}` | Auto-generated per run by the Register pre-request script |
+  | `{{password}}` | Auto-generated per run by the Register pre-request script |
+  | `{{id}}` | User ID captured from the Register response and reused downstream |
+
+  ## Test Flow
+
+  The requests are designed to run **in order** as a chained workflow:
+
+  1. **Register a new user** — creates a fresh user with random credentials and stores `{{id}}` for subsequent requests.
+  2. **Log in a user** — authenticates with the registered credentials and validates a `200 OK` response.
+  3. **Retrieve a user** — fetches the user by `{{id}}` and asserts the record exists.
+  4. **Delete a user** — removes the user by `{{id}}` and confirms successful deletion.
+
+  ## Response Codes
+
+  | Status | Meaning |
+  |---|---|
+  | `200` | Success (login, retrieve, delete) |
+  | `201` | User created successfully |
+  | `401` | Missing or invalid API key / wrong credentials |
+  | `404` | User not found |
+  | `500` | Internal server error |
 variables:
   baseUrl: /
 auth:

@@ -1,5 +1,31 @@
 $kind: http-request
-description: ""
+description: |-
+  Authenticates an existing user and returns a JWT token. This is the **second step** in the integration test chain, using the `{{username}}` and `{{password}}` variables set by the Register request.
+
+  ## Request Body
+  | Field | Type | Description |
+  |---|---|---|
+  | `username` | string | The username set during registration (`{{username}}`) |
+  | `password` | string | The password set during registration (`{{password}}`) |
+
+  ## Success Response — `200 OK`
+  ```json
+  {
+    "id": 42,
+    "username": "john_doe",
+    "token": "<jwt_token>"
+  }
+  ```
+  The JWT token expires after **1 hour**.
+
+  ## Test Assertions
+  - Status code is `200 OK`
+
+  ## Error Responses
+  | Status | Cause |
+  |---|---|
+  | `401` | Missing/invalid `X-API-Key`, or incorrect username/password combination |
+  | `500` | Internal server error |
 url: "{{baseUrl}}/v1/users/login"
 method: POST
 headers:
